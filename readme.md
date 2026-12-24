@@ -62,7 +62,6 @@ Lumina for web ships as a single version, for Deepin Browser and other Chromium-
 2. Install the extension in your browser.
 3. Open the popup, pick what to clean, and click the center button.
 
-[![Lumina for web for Deepin Browser](assets/badge-lumina-deepin-browser.png)](https://github.com/coatimundiapps/Lumina-for-web/releases)
 
 ---
 
