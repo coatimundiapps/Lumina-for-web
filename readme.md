@@ -74,10 +74,11 @@ Open the dashboard with the gear button in the popup. It groups settings on one 
 
 ### From the source
 
-1. Download or clone this repository.
-2. Open `chrome://extensions` in Chrome or Deepin Browser.
-3. Turn on **Developer mode**.
-4. Click **Load unpacked** and select the repository folder.
+1. Download the source archive `Lumina-1.1.0-source.zip` from this repository.
+2. Extract the archive.
+3. Open `chrome://extensions` in Chrome or Deepin Browser.
+4. Turn on **Developer mode**.
+5. Click **Load unpacked** and select the extracted `Lumina-1.1.0` folder.
 
 ---
 
@@ -103,7 +104,7 @@ A question, a suggestion or a bug to report?
 
 👉 [Open an issue on GitHub](https://github.com/coatimundiapps/Lumina-for-web/issues)
 
-See [CHANGELOG.md](CHANGELOG.md) for the changes in each version.
+The source archive includes `CHANGELOG.md`, with the changes in each version.
 
 ---
 
