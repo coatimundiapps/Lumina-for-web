@@ -1,8 +1,8 @@
 # Lumina for web
 
-> Browser cleaner extension for **Deepin Browser** and **Chrome**.
+> Browser cleaner extension for **Deepin Browser**, **Google Chrome** and other Chromium-based browsers.
 
-Lumina for web clears cache, cookies, history, temporary files and inactive tabs. One click, your choice of what to clean.
+Lumina clears cache, cookies, browsing history, downloads, temporary files and inactive tabs. One click, your choice of what to clean. A dashboard adds site exceptions, automatic cleaning, cleanup history and update checks.
 
 ![Lumina for web icon](assets/lumina-extension-icon.png)
 
@@ -14,35 +14,45 @@ Lumina for web clears cache, cookies, history, temporary files and inactive tabs
 - [Screenshots](#screenshots)
 - [Installation](#installation)
 - [Compatibility](#compatibility)
+- [Privacy](#privacy)
 - [Report a Bug](#report-a-bug)
 - [Contact](#contact)
+- [License](#license)
 
 ---
 
 ## Features
 
-### Cache, cookies, history and temporary files
-Choose what to clean, then click the center button to start. A confirmation warns you before any deletion.
+### Clean in one click
+Pick what to clean, then click the center button. A confirmation warns you before any deletion.
 
-- Cache, cookies, history and downloads
+- Cache, cookies, browsing history and downloads
 - Temporary files and form data
-- Close inactive tabs
+- Close inactive tabs, based on the selected period
 - Time range: 1h, 24h, 7 days or all
+- Remembered choices: options and period come back on the next opening
+
+Cache is always cleared in full: Chrome cannot filter it by date. Cookies are measured; other values are estimated.
 
 ### See what is taking up space
 The Details view shows the space breakdown and the largest sites. You can delete data for a single site.
 
-- Breakdown: cache, history, temporary files and cookies
+- Breakdown: cache, temporary files, history and cookies
 - Largest sites, sorted by size
 - Per-site deletion
-- Measured for cookies, estimated for the rest
+- Excepted sites are marked **Kept** and cannot be deleted
 
-### Deepin Browser and Chrome
-Lumina for web ships as a single version, for Deepin Browser and other Chromium-based browsers. Light or dark theme, 8-language interface.
+### Dashboard
+Open the dashboard with the gear button in the popup. It groups settings on one page.
 
-- Deepin Browser and Chromium-based browsers
-- Light and dark theme
-- 8-language interface
+- **Site exceptions**: Lumina never removes cookies, cache or history for these sites, including subdomains. Automatic cleaning skips them too.
+- **Clean when a tab closes**: when the last tab of a site closes, Lumina removes that site's cache, history and cookies.
+- **Clean when the browser closes**: runs at the next browser start, since Chrome cannot run at close.
+- **Scheduled cleaning**: every day or every week, with the chosen options and period.
+- **Cleanup history**: the last 30 cleanups on this device, with date, options and estimated freed space.
+- **Notifications**: turn the notification shown after automatic cleaning on or off.
+- **Updates**: check GitHub Releases for a new version, with the option to open the release page.
+- **Interface**: light or dark theme, 8 languages (DE, EN, ES, FR, JA, PT, TH, ZH), automatic language detection and manual choice.
 
 ---
 
@@ -56,12 +66,18 @@ Lumina for web ships as a single version, for Deepin Browser and other Chromium-
 
 ## Installation
 
-### Deepin Browser / Chrome
+### From a release
 
 1. Download the latest release from [GitHub Releases](https://github.com/coatimundiapps/Lumina-for-web/releases).
 2. Install the extension in your browser.
 3. Open the popup, pick what to clean, and click the center button.
 
+### From the source
+
+1. Download or clone this repository.
+2. Open `chrome://extensions` in Chrome or Deepin Browser.
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and select the repository folder.
 
 ---
 
@@ -69,7 +85,15 @@ Lumina for web ships as a single version, for Deepin Browser and other Chromium-
 
 - **Deepin Browser**
 - **Google Chrome**
-- Other Chromium-based browsers
+- Other Chromium-based browsers (Chromium 110 or newer)
+
+---
+
+## Privacy
+
+Exceptions and cleanup history stay on this device. Lumina has no account and no analytics.
+
+Lumina contacts GitHub to check for releases, and uses the update manifest URL set in `manifest.json`.
 
 ---
 
@@ -78,6 +102,8 @@ Lumina for web ships as a single version, for Deepin Browser and other Chromium-
 A question, a suggestion or a bug to report?
 
 👉 [Open an issue on GitHub](https://github.com/coatimundiapps/Lumina-for-web/issues)
+
+See [CHANGELOG.md](CHANGELOG.md) for the changes in each version.
 
 ---
 

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Lumina</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="i18n.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">
+          <img src="assets/icon128.png" alt="" width="46" height="46">
+        </div>
+        <div class="brand-text">
+          <div class="brand-line">
+            <h1 class="brand-title">Lumina</h1>
+            <span class="brand-tag" data-i18n="dashboardTitle">Dashboard</span>
+          </div>
+          <p class="brand-sub" data-i18n="dashboardSubtitle">Settings, exceptions, history and updates</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <select id="langSelect" class="lang-select" data-i18n-title="languageLabel" data-i18n-aria="languageLabel" aria-label="Language" title="Language">
+          <option value="" data-i18n="langAuto">Automatic (browser)</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="es">Español</option>
+          <option value="pt">Português</option>
+          <option value="ja">日本語</option>
+          <option value="th">ไทย</option>
+          <option value="zh">中文</option>
+        </select>
+        <span id="version" class="version-chip">v1.1.0</span>
+        <button id="themeBtn" type="button" class="icon-btn" data-i18n-title="themeTitle" data-i18n-aria="themeTitle" title="Change theme" aria-label="Change theme">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <div class="col">
+      <!-- ── Exceptions de sites ───────────────────────── -->
+      <section class="card" aria-labelledby="exceptionsTitle">
+        <div class="card-head">
+          <span class="card-icon icon-shield" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3 4.5 6v5.2c0 4.5 3.1 7.9 7.5 9.3 4.4-1.4 7.5-4.8 7.5-9.3V6L12 3Z"/>
+              <path d="m9 12 2.2 2.2L15.2 10"/>
+            </svg>
+          </span>
+          <div class="card-heading">
+            <h2 id="exceptionsTitle" data-i18n="exceptionsTitle">Site exceptions</h2>
+            <p class="card-desc" data-i18n="exceptionsDesc">Lumina never removes cookies, cache or history for these sites. Automatic cleaning skips them too.</p>
+          </div>
+        </div>
+
+        <form id="exceptionForm" class="exception-form" novalidate>
+          <input id="exceptionInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com" data-i18n-placeholder="exceptionInputPlaceholder" data-i18n-aria="exceptionInputAria" aria-label="Site to keep">
+          <button id="exceptionAdd" type="submit" class="btn-primary" data-i18n="exceptionAddBtn">Add</button>
+        </form>
+        <p id="exceptionError" class="form-error hidden" role="alert"></p>
+
+        <ul id="exceptionsList" class="exceptions-list" aria-live="polite"></ul>
+        <p id="exceptionsEmpty" class="empty-note" data-i18n="exceptionsEmpty">No exceptions yet.</p>
+      </section>
+
+      <!-- ── Nettoyage automatique ─────────────────────── -->
+      <section class="card" aria-labelledby="autoTitle">
+        <div class="card-head">
+          <span class="card-icon icon-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2 5 13h5l-1 9 8-12h-5l1-8Z"/>
+            </svg>
+          </span>
+          <div class="card-heading">
+            <h2 id="autoTitle" data-i18n="autoTitle">Automatic cleaning</h2>
+          </div>
+        </div>
+
+        <div class="auto-list">
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <strong data-i18n="autoTabCloseTitle">Clean when a tab closes</strong>
+              <span data-i18n="autoTabCloseDesc">When the last tab of a site closes, remove that site's cache, history and cookies. Excepted sites stay untouched.</span>
+            </span>
+            <span class="switch">
+              <input id="autoTabClose" type="checkbox">
+              <span class="slider" aria-hidden="true"></span>
+            </span>
+          </label>
+
+          <div class="row-sep" aria-hidden="true"></div>
+
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <strong data-i18n="autoStartupTitle">Clean when the browser closes</strong>
+              <span data-i18n="autoStartupDesc">Runs at the next browser start with the options and period below.</span>
+            </span>
+            <span class="switch">
+              <input id="autoStartup" type="checkbox">
+              <span class="slider" aria-hidden="true"></span>
+            </span>
+          </label>
+
+          <div class="row-sep" aria-hidden="true"></div>
+
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <strong data-i18n="autoNotifyTitle">Notifications</strong>
+              <span data-i18n="autoNotifyDesc">Show a notification after automatic cleaning.</span>
+            </span>
+            <span class="switch">
+              <input id="autoNotify" type="checkbox">
+              <span class="slider" aria-hidden="true"></span>
+            </span>
+          </label>
+
+          <div class="row-sep" aria-hidden="true"></div>
+
+          <div class="auto-config">
+            <div class="auto-pair">
+              <div class="field-col">
+                <label for="autoSchedule" data-i18n="autoScheduleLabel">Schedule</label>
+                <select id="autoSchedule">
+                  <option value="off" data-i18n="autoScheduleOff">Off</option>
+                  <option value="daily" data-i18n="autoScheduleDaily">Every day</option>
+                  <option value="weekly" data-i18n="autoScheduleWeekly">Every week</option>
+                </select>
+              </div>
+              <div class="field-col">
+                <label for="autoPeriod" data-i18n="autoPeriodLabel">Period</label>
+                <select id="autoPeriod">
+                  <option value="1h" data-i18n="range1h">1h</option>
+                  <option value="24h" data-i18n="range24h">24h</option>
+                  <option value="7d" data-i18n="range7d">7d</option>
+                  <option value="all" data-i18n="rangeAll">All</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="auto-field">
+              <span class="field-label" data-i18n="autoOptionsLabel">Options</span>
+              <div class="auto-options">
+                <label class="check-chip"><input type="checkbox" id="autoOptCache"><span data-i18n="cardCache">Cache</span></label>
+                <label class="check-chip"><input type="checkbox" id="autoOptCookies"><span data-i18n="cardCookies">Cookies</span></label>
+                <label class="check-chip"><input type="checkbox" id="autoOptHistory"><span data-i18n="cardHistory">History</span></label>
+                <label class="check-chip"><input type="checkbox" id="autoOptTemp"><span data-i18n="cardTemp">Temp. files</span></label>
+                <label class="check-chip"><input type="checkbox" id="autoOptCloseTabs"><span data-i18n="tabOptInactive">Close inactive tabs</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p id="autoError" class="form-error hidden" role="alert"></p>
+      </section>
+      </div>
+
+      <div class="col">
+      <!-- ── Historique des nettoyages ─────────────────── -->
+      <section class="card" aria-labelledby="historyTitle">
+        <div class="card-head card-head-row">
+          <div class="head-left">
+            <span class="card-icon icon-list" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+                <path d="M12 8v4l3 2"/>
+              </svg>
+            </span>
+            <div class="card-heading">
+              <h2 id="historyTitle" data-i18n="historyTitle">Cleanup history</h2>
+              <p class="card-desc" data-i18n="historyDesc">Last cleanups on this device: date, options and estimated freed space.</p>
+            </div>
+          </div>
+          <button id="resetStatsBtn" type="button" class="btn-danger-soft" data-i18n="settingsReset">Reset statistics</button>
+        </div>
+
+        <p id="historyError" class="form-error hidden" role="alert"></p>
+        <ul id="historyList" class="history-list" aria-live="polite"></ul>
+        <p id="historyEmpty" class="empty-note" data-i18n="historyEmpty">No cleanup recorded yet.</p>
+      </section>
+
+      <!-- ── Mises à jour ──────────────────────────────── -->
+      <section class="card" aria-labelledby="updateTitle">
+        <div class="card-head">
+          <span class="card-icon icon-update" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12"/>
+              <path d="m7.5 10 4.5 4.5 4.5-4.5"/>
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+          </span>
+          <div class="card-heading">
+            <div class="update-title-row">
+              <h2 id="updateTitle" data-i18n="updateTitle">Updates</h2>
+              <span id="updateCurrent" class="version-chip">v1.1.0</span>
+            </div>
+            <p class="card-desc" data-i18n="updateDesc">Checks GitHub Releases at most once every 24 hours.</p>
+          </div>
+        </div>
+
+        <div class="update-body">
+          <p id="updateStatus" class="update-status" data-i18n="updateStatusUnknown">No check yet.</p>
+          <p id="updateChecked" class="update-checked"></p>
+
+          <div id="updateActions" class="update-actions hidden">
+            <button id="updateDownload" type="button" class="btn-primary update-download">Download update</button>
+            <button id="updateLater" type="button" class="btn-ghost" data-i18n="updateLaterBtn">Later</button>
+          </div>
+
+          <div class="update-row">
+            <button id="updateCheck" type="button" class="btn-soft" data-i18n="updateCheckBtn">Check now</button>
+            <button id="updateGithub" type="button" class="btn-link">
+              <span data-i18n="updateGithubBtn">Releases on GitHub</span>
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 4h6v6"/>
+                <path d="M20 4 10 14"/>
+                <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <span data-i18n="localDataNote">Exceptions and history stay on this device.</span>
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <span data-i18n="settingsNote">Measured: cookies. Estimated: cache, history size, temp. files.</span>
+    </footer>
+  </div>
+
+  <!-- ── Confirmation ─────────────────────────────────── -->
+  <div id="confirmOverlay" class="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmMessage">
+    <div class="confirm-dialog">
+      <div class="confirm-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 9v4"/>
+          <path d="M12 17h.01"/>
+          <path d="M10.3 3.9 2.6 17.1A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+        </svg>
+      </div>
+      <p id="confirmMessage"></p>
+      <div class="confirm-buttons">
+        <button id="confirmNo" type="button" class="btn-ghost" data-i18n="btnCancel">Cancel</button>
+        <button id="confirmYes" type="button" class="btn-danger" data-i18n="btnConfirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

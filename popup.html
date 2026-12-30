@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Lumina</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="i18n.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <!-- ── Header ─────────────────────────────────────── -->
+    <header class="top">
+      <div class="brand">
+        <div class="logo">
+          <img src="assets/icon128.png" alt="" width="42" height="42">
+        </div>
+        <div class="brand-text">
+          <div class="brand-line">
+            <h1 class="brand-title">Lumina</h1>
+            <span id="statusDot" class="status-dot" aria-hidden="true"></span>
+            <span id="statusText" class="status-label" data-i18n="statusOpt">To optimize</span>
+          </div>
+          <p class="brand-sub"><span id="brandSub" data-i18n="brandSub"></span></p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="themeBtn" type="button" class="icon-btn" data-i18n-title="themeTitle" data-i18n-aria="themeTitle" title="Change theme" aria-label="Change theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+          </svg>
+        </button>
+        <button id="settingsBtn" type="button" class="icon-btn" data-i18n-title="dashboardTitle" data-i18n-aria="dashboardTitle" aria-label="Dashboard" title="Dashboard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.65a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Onglets ────────────────────────────────────── -->
+    <nav class="tabs" role="tablist" aria-label="Views" data-i18n-aria="tabsAria">
+      <button id="tabClean" type="button" class="tab active" role="tab" aria-selected="true" aria-controls="viewClean" data-i18n="tabClean">Cleanup</button>
+      <button id="tabDetails" type="button" class="tab" role="tab" aria-selected="false" aria-controls="viewDetails">
+        <span data-i18n="tabDetails">Details</span> <span id="tabTotal" class="tab-badge">—</span>
+      </button>
+    </nav>
+
+    <!-- ── Vue Nettoyage ──────────────────────────────── -->
+    <div id="viewClean" class="view view-clean" role="tabpanel" aria-labelledby="tabClean">
+      <section class="ring-block">
+        <button id="cleanButton" type="button" class="ring" aria-label="Clean" data-i18n-aria="ringCta">
+          <svg viewBox="0 0 140 140" class="ring-svg" aria-hidden="true">
+            <circle class="ring-track" cx="70" cy="70" r="58"/>
+            <circle id="ringValue" class="ring-value" cx="70" cy="70" r="58"/>
+          </svg>
+          <span class="ring-center">
+            <strong id="totalSize" class="ring-number">—</strong>
+            <span class="ring-unit" id="ringUnit" data-i18n="ringUnit">MB to free</span>
+            <span class="ring-cta" data-i18n="ringCta">Clean</span>
+          </span>
+        </button>
+
+        <h2 id="cleanHeading" class="clean-heading" data-i18n="headingReady">Ready to optimize</h2>
+        <p id="cleanHint" class="clean-hint" data-i18n="hintClick">Click the center to start cleaning</p>
+        <div id="cleanProgress" class="clean-progress hidden" aria-hidden="true"><span></span></div>
+      </section>
+
+      <div class="cards" id="optionCards">
+        <label class="card" data-key="cache">
+          <input type="checkbox" id="optCache" checked>
+          <span class="card-icon card-icon-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2 5 13h5l-1 9 8-12h-5l1-8Z"/>
+            </svg>
+          </span>
+          <span class="card-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 12.5 4.5 4.5L19 7.5"/>
+            </svg>
+          </span>
+          <span class="card-name" data-i18n="cardCache">Cache</span>
+          <span class="card-meta">
+            <span class="card-size" data-size="cache">—</span>
+            <span class="src-tag" data-src="cache"></span>
+          </span>
+        </label>
+
+        <label class="card" data-key="cookies" data-i18n-title="cardNoteTitle">
+          <input type="checkbox" id="optCookies">
+          <span class="card-icon card-icon-orange" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a4 4 0 0 0 5 5 4 4 0 0 0 5 5Z"/>
+              <circle cx="8" cy="12" r="1" fill="currentColor"/>
+              <circle cx="13" cy="16" r="1" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="card-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 12.5 4.5 4.5L19 7.5"/>
+            </svg>
+          </span>
+          <span class="card-name" data-i18n="cardCookies">Cookies</span>
+          <span class="card-meta">
+            <span class="card-size" data-size="cookies">—</span>
+            <span class="src-tag" data-src="cookies"></span>
+          </span>
+        </label>
+
+        <label class="card" data-key="history">
+          <input type="checkbox" id="optHistory" checked>
+          <span class="card-icon card-icon-purple" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M12 8v4l3 2"/>
+            </svg>
+          </span>
+          <span class="card-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 12.5 4.5 4.5L19 7.5"/>
+            </svg>
+          </span>
+          <span class="card-name" data-i18n="cardHistory">History</span>
+          <span class="card-meta">
+            <span class="card-size" data-size="history">—</span>
+            <span class="src-tag" data-src="history"></span>
+          </span>
+        </label>
+
+        <label class="card" data-key="temp">
+          <input type="checkbox" id="optTemp" checked>
+          <span class="card-icon card-icon-green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v11"/>
+              <path d="m7.5 10 4.5 4.5L16.5 10"/>
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+          </span>
+          <span class="card-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 12.5 4.5 4.5L19 7.5"/>
+            </svg>
+          </span>
+          <span class="card-name" data-i18n="cardTemp">Temp. files</span>
+          <span class="card-meta">
+            <span class="card-size" data-size="temp">—</span>
+            <span class="src-tag" data-src="temp"></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="tab-opts" id="tabOptions">
+        <label class="tab-opt" for="optInactiveTabs">
+          <input type="checkbox" id="optInactiveTabs">
+          <span class="extra-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 12.5 4.5 4.5L19 7.5"/>
+            </svg>
+          </span>
+          <span data-i18n="tabOptInactive">Close inactive tabs</span>
+        </label>
+      </div>
+
+      <p id="cacheRangeNote" class="range-note hidden" data-i18n="cacheRangeNote">Cache is always cleared in full: Chrome cannot filter it by date.</p>
+
+      <div class="ranges" id="rangeGroup" role="group" aria-label="Period" data-i18n-aria="rangeAria">
+        <button type="button" class="range" data-range="1h" data-i18n="range1h">1h</button>
+        <button type="button" class="range" data-range="24h" data-i18n="range24h">24h</button>
+        <button type="button" class="range active" data-range="7d" aria-pressed="true" data-i18n="range7d">7d</button>
+        <button type="button" class="range" data-range="all" data-i18n="rangeAll">All</button>
+      </div>
+
+      <section id="cleanMessages" class="messages hidden" aria-live="polite"></section>
+    </div>
+
+    <!-- ── Vue Détails ────────────────────────────────── -->
+    <div id="viewDetails" class="view view-details hidden" role="tabpanel" aria-labelledby="tabDetails">
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="detailsTitle">Space usage</h2>
+          <strong id="detailsTotal" class="panel-total">—</strong>
+        </div>
+        <div class="stackbar" id="stackBar" aria-hidden="true">
+          <span class="seg seg-cache" data-seg="cache"></span>
+          <span class="seg seg-temp" data-seg="temp"></span>
+          <span class="seg seg-history" data-seg="history"></span>
+          <span class="seg seg-cookies" data-seg="cookies"></span>
+        </div>
+        <ul class="legend">
+          <li><span class="dot dot-cache"></span><span data-i18n="legendCache">Cache</span><span class="src-tag" data-src="cache"></span></li>
+          <li><span class="dot dot-temp"></span><span data-i18n="legendTemp">Temp. files</span><span class="src-tag" data-src="temp"></span></li>
+          <li><span class="dot dot-history"></span><span data-i18n="legendHistory">History</span><span class="src-tag" data-src="history"></span></li>
+          <li><span class="dot dot-cookies"></span><span data-i18n="legendCookies">Cookies</span><span class="src-tag" data-src="cookies"></span></li>
+        </ul>
+      </section>
+
+      <div class="sites-head">
+        <h2 class="sites-title" data-i18n="sitesTitle">Largest sites</h2>
+        <span class="sites-hint" data-i18n="sitesHint">Delete individually</span>
+      </div>
+
+      <p id="sitesStatus" class="sites-status hidden" aria-live="polite"></p>
+
+      <section class="sites" id="sitesList" aria-live="polite"></section>
+    </div>
+
+    <!-- ── Footer ─────────────────────────────────────── -->
+    <footer class="footer">
+      <span class="footer-status">
+        <span id="footerDot" class="footer-dot" aria-hidden="true"></span>
+        <span id="lastCleaned" data-i18n="footerNever">Last cleanup: never</span>
+      </span>
+      <span id="version" class="footer-version">v1.1.0</span>
+    </footer>
+
+  </main>
+
+  <!-- ── Confirmation ───────────────────────────────── -->
+  <div id="confirmOverlay" class="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmMessage">
+    <div class="confirm-dialog">
+      <div class="confirm-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 9v4"/>
+          <path d="M12 17h.01"/>
+          <path d="M10.3 3.9 2.6 17.1A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+        </svg>
+      </div>
+      <p id="confirmMessage">Confirm?</p>
+      <div class="confirm-buttons">
+        <button id="confirmNo" type="button" class="btn-ghost" data-i18n="btnCancel">Cancel</button>
+        <button id="confirmYes" type="button" class="btn-danger" data-i18n="btnConfirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

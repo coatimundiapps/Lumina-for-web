@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "version": "1.1.0",
+  "description": "__MSG_extDescription__",
+  "minimum_chrome_version": "110",
+  "action": {
+    "default_title": "__MSG_extName__",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9l/ilWQhuqK3gg1bVVFds954urwMbKRfxxJMdUWuTsvFFlBTvnQjyE9T9eIaZc/EWj/SgT5l6Q3iY3vLFu7ZmrqQ/8/S3CcQVas0zonJQEIsludDCP6e8GY2foPhJ01qN/juW8ZMuRhi4w6rYi0nV0s6940EjUJUhNc5Mm0K4hjCtkK0HTRndmvvvqFEPWJWu+3lMZMLjvt8cNunxEU/XY1t8kvwKBPDUvbtpIRC2LKGYJU0vGGvMRUzngT0RO8kIyOx1uiXLmuYmU5su3wG/zHadPHlB9xLxD9IswU6gSARnEyNOY0kEiN1HdsgR2FyRQ88/nk9YhT1Df9Mn+qz4QIDAQAB",
+  "update_url": "https://coatimundi.b-cdn.net/Extentions/updates.xml",
+  "permissions": [
+    "browsingData",
+    "storage",
+    "cookies",
+    "history",
+    "tabs",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  }
+}
